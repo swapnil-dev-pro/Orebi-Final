@@ -1,0 +1,41 @@
+import { createSlice } from '@reduxjs/toolkit'
+
+export const addToCartSlice = createSlice({
+  name: 'cart',
+  initialState: {
+    value:[],
+  },
+  reducers: {
+    addtocart: (state,action) => {
+          //  state.value.push(action.payload);
+        
+    let alldata =state.value.find(item=>item.title===action.payload.title)
+        if(alldata){
+          alldata.quantity+=1;
+          console.log(action);
+          
+        }else{
+            state.value.push({...action.payload,quantity:1})
+        }
+      },
+       increment:(state,action) => {
+        state.value.map((item) =>{
+          if(item.title === action.payload.title){
+            item.quantity += 1;
+          }
+        })
+    },
+    decrement:(state,action) => {
+        state.value.map((item) =>{
+          if(item.title === action.payload.title){
+            item.quantity -= 1;
+          }
+        })
+    },
+    },
+})
+
+
+export const {addtocart} =addToCartSlice.actions
+
+export default addToCartSlice.reducer
